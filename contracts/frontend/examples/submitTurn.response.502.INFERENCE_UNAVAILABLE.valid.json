@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "INFERENCE_UNAVAILABLE",
+    "message": "Safe fixture error.",
+    "request_id": "fixture-request",
+    "retryable": true
+  }
+}

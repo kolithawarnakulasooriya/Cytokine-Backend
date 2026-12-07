@@ -1,0 +1,1861 @@
+{
+  "baseline_version": "0.1.0-provisional.1",
+  "cases": [
+    {
+      "id": "getCsrf.response.200.valid",
+      "variant": "getCsrf.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/CsrfResponse",
+      "payload_file": "examples/getCsrf.response.200.valid.json"
+    },
+    {
+      "id": "getCsrf.response.200.invalid",
+      "variant": "getCsrf.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/CsrfResponse",
+      "payload_file": "examples/getCsrf.response.200.invalid.json"
+    },
+    {
+      "id": "login.request.valid",
+      "variant": "login.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/LoginRequest",
+      "payload_file": "examples/login.request.valid.json"
+    },
+    {
+      "id": "login.request.invalid",
+      "variant": "login.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/LoginRequest",
+      "payload_file": "examples/login.request.invalid.json"
+    },
+    {
+      "id": "login.headers.valid",
+      "variant": "login.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/login.headers.valid.json"
+    },
+    {
+      "id": "login.headers.invalid",
+      "variant": "login.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/login.headers.invalid.json"
+    },
+    {
+      "id": "login.response.200.valid",
+      "variant": "login.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/SessionView",
+      "payload_file": "examples/login.response.200.valid.json"
+    },
+    {
+      "id": "login.response.200.invalid",
+      "variant": "login.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/SessionView",
+      "payload_file": "examples/login.response.200.invalid.json"
+    },
+    {
+      "id": "login.response.401.INVALID_CREDENTIALS.valid",
+      "variant": "login.response.401.INVALID_CREDENTIALS",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/login.response.401.INVALID_CREDENTIALS.valid.json"
+    },
+    {
+      "id": "login.response.401.INVALID_CREDENTIALS.invalid",
+      "variant": "login.response.401.INVALID_CREDENTIALS",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/login.response.401.INVALID_CREDENTIALS.invalid.json"
+    },
+    {
+      "id": "login.response.403.CSRF_INVALID.valid",
+      "variant": "login.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/login.response.403.CSRF_INVALID.valid.json"
+    },
+    {
+      "id": "login.response.403.CSRF_INVALID.invalid",
+      "variant": "login.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/login.response.403.CSRF_INVALID.invalid.json"
+    },
+    {
+      "id": "login.response.422.VALIDATION_ERROR.valid",
+      "variant": "login.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/login.response.422.VALIDATION_ERROR.valid.json"
+    },
+    {
+      "id": "login.response.422.VALIDATION_ERROR.invalid",
+      "variant": "login.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/login.response.422.VALIDATION_ERROR.invalid.json"
+    },
+    {
+      "id": "login.response.429.RATE_LIMITED.valid",
+      "variant": "login.response.429.RATE_LIMITED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/login.response.429.RATE_LIMITED.valid.json"
+    },
+    {
+      "id": "login.response.429.RATE_LIMITED.invalid",
+      "variant": "login.response.429.RATE_LIMITED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/login.response.429.RATE_LIMITED.invalid.json"
+    },
+    {
+      "id": "getSession.response.200.valid",
+      "variant": "getSession.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/SessionView",
+      "payload_file": "examples/getSession.response.200.valid.json"
+    },
+    {
+      "id": "getSession.response.200.invalid",
+      "variant": "getSession.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/SessionView",
+      "payload_file": "examples/getSession.response.200.invalid.json"
+    },
+    {
+      "id": "getSession.response.401.AUTH_REQUIRED.valid",
+      "variant": "getSession.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getSession.response.401.AUTH_REQUIRED.valid.json"
+    },
+    {
+      "id": "getSession.response.401.AUTH_REQUIRED.invalid",
+      "variant": "getSession.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getSession.response.401.AUTH_REQUIRED.invalid.json"
+    },
+    {
+      "id": "getSession.response.401.SESSION_EXPIRED.valid",
+      "variant": "getSession.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getSession.response.401.SESSION_EXPIRED.valid.json"
+    },
+    {
+      "id": "getSession.response.401.SESSION_EXPIRED.invalid",
+      "variant": "getSession.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getSession.response.401.SESSION_EXPIRED.invalid.json"
+    },
+    {
+      "id": "logout.request.valid",
+      "variant": "logout.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/EmptyObject",
+      "payload_file": "examples/logout.request.valid.json"
+    },
+    {
+      "id": "logout.request.invalid",
+      "variant": "logout.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/EmptyObject",
+      "payload_file": "examples/logout.request.invalid.json"
+    },
+    {
+      "id": "logout.headers.valid",
+      "variant": "logout.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/logout.headers.valid.json"
+    },
+    {
+      "id": "logout.headers.invalid",
+      "variant": "logout.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/logout.headers.invalid.json"
+    },
+    {
+      "id": "logout.response.204.valid",
+      "variant": "logout.response.204",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": null,
+      "absent_content": true
+    },
+    {
+      "id": "logout.response.204.invalid",
+      "variant": "logout.response.204",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": null,
+      "absent_content": false
+    },
+    {
+      "id": "logout.response.403.CSRF_INVALID.valid",
+      "variant": "logout.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/logout.response.403.CSRF_INVALID.valid.json"
+    },
+    {
+      "id": "logout.response.403.CSRF_INVALID.invalid",
+      "variant": "logout.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/logout.response.403.CSRF_INVALID.invalid.json"
+    },
+    {
+      "id": "listModels.response.200.valid",
+      "variant": "listModels.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "models.schema.json#/$defs/ModelCatalog",
+      "payload_file": "examples/listModels.response.200.valid.json"
+    },
+    {
+      "id": "listModels.response.200.invalid",
+      "variant": "listModels.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "models.schema.json#/$defs/ModelCatalog",
+      "payload_file": "examples/listModels.response.200.invalid.json"
+    },
+    {
+      "id": "listModels.response.401.AUTH_REQUIRED.valid",
+      "variant": "listModels.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listModels.response.401.AUTH_REQUIRED.valid.json"
+    },
+    {
+      "id": "listModels.response.401.AUTH_REQUIRED.invalid",
+      "variant": "listModels.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listModels.response.401.AUTH_REQUIRED.invalid.json"
+    },
+    {
+      "id": "listModels.response.401.SESSION_EXPIRED.valid",
+      "variant": "listModels.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listModels.response.401.SESSION_EXPIRED.valid.json"
+    },
+    {
+      "id": "listModels.response.401.SESSION_EXPIRED.invalid",
+      "variant": "listModels.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listModels.response.401.SESSION_EXPIRED.invalid.json"
+    },
+    {
+      "id": "listModels.response.503.SERVICE_UNAVAILABLE.valid",
+      "variant": "listModels.response.503.SERVICE_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listModels.response.503.SERVICE_UNAVAILABLE.valid.json"
+    },
+    {
+      "id": "listModels.response.503.SERVICE_UNAVAILABLE.invalid",
+      "variant": "listModels.response.503.SERVICE_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listModels.response.503.SERVICE_UNAVAILABLE.invalid.json"
+    },
+    {
+      "id": "listChats.response.200.valid",
+      "variant": "listChats.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "chats.schema.json#/$defs/ChatPage",
+      "payload_file": "examples/listChats.response.200.valid.json"
+    },
+    {
+      "id": "listChats.response.200.invalid",
+      "variant": "listChats.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "chats.schema.json#/$defs/ChatPage",
+      "payload_file": "examples/listChats.response.200.invalid.json"
+    },
+    {
+      "id": "listChats.response.401.AUTH_REQUIRED.valid",
+      "variant": "listChats.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listChats.response.401.AUTH_REQUIRED.valid.json"
+    },
+    {
+      "id": "listChats.response.401.AUTH_REQUIRED.invalid",
+      "variant": "listChats.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listChats.response.401.AUTH_REQUIRED.invalid.json"
+    },
+    {
+      "id": "listChats.response.401.SESSION_EXPIRED.valid",
+      "variant": "listChats.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listChats.response.401.SESSION_EXPIRED.valid.json"
+    },
+    {
+      "id": "listChats.response.401.SESSION_EXPIRED.invalid",
+      "variant": "listChats.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listChats.response.401.SESSION_EXPIRED.invalid.json"
+    },
+    {
+      "id": "listChats.response.400.INVALID_REQUEST.valid",
+      "variant": "listChats.response.400.INVALID_REQUEST",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listChats.response.400.INVALID_REQUEST.valid.json"
+    },
+    {
+      "id": "listChats.response.400.INVALID_REQUEST.invalid",
+      "variant": "listChats.response.400.INVALID_REQUEST",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listChats.response.400.INVALID_REQUEST.invalid.json"
+    },
+    {
+      "id": "listChats.response.422.VALIDATION_ERROR.valid",
+      "variant": "listChats.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listChats.response.422.VALIDATION_ERROR.valid.json"
+    },
+    {
+      "id": "listChats.response.422.VALIDATION_ERROR.invalid",
+      "variant": "listChats.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listChats.response.422.VALIDATION_ERROR.invalid.json"
+    },
+    {
+      "id": "createChat.request.valid",
+      "variant": "createChat.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "chats.schema.json#/$defs/CreateChatRequest",
+      "payload_file": "examples/createChat.request.valid.json"
+    },
+    {
+      "id": "createChat.request.invalid",
+      "variant": "createChat.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "chats.schema.json#/$defs/CreateChatRequest",
+      "payload_file": "examples/createChat.request.invalid.json"
+    },
+    {
+      "id": "createChat.headers.valid",
+      "variant": "createChat.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/createChat.headers.valid.json"
+    },
+    {
+      "id": "createChat.headers.invalid",
+      "variant": "createChat.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/createChat.headers.invalid.json"
+    },
+    {
+      "id": "createChat.response.201.valid",
+      "variant": "createChat.response.201",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "chats.schema.json#/$defs/Chat",
+      "payload_file": "examples/createChat.response.201.valid.json"
+    },
+    {
+      "id": "createChat.response.201.invalid",
+      "variant": "createChat.response.201",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "chats.schema.json#/$defs/Chat",
+      "payload_file": "examples/createChat.response.201.invalid.json"
+    },
+    {
+      "id": "createChat.response.401.AUTH_REQUIRED.valid",
+      "variant": "createChat.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.401.AUTH_REQUIRED.valid.json"
+    },
+    {
+      "id": "createChat.response.401.AUTH_REQUIRED.invalid",
+      "variant": "createChat.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.401.AUTH_REQUIRED.invalid.json"
+    },
+    {
+      "id": "createChat.response.401.SESSION_EXPIRED.valid",
+      "variant": "createChat.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.401.SESSION_EXPIRED.valid.json"
+    },
+    {
+      "id": "createChat.response.401.SESSION_EXPIRED.invalid",
+      "variant": "createChat.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.401.SESSION_EXPIRED.invalid.json"
+    },
+    {
+      "id": "createChat.response.403.MODEL_FORBIDDEN.valid",
+      "variant": "createChat.response.403.MODEL_FORBIDDEN",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.403.MODEL_FORBIDDEN.valid.json"
+    },
+    {
+      "id": "createChat.response.403.MODEL_FORBIDDEN.invalid",
+      "variant": "createChat.response.403.MODEL_FORBIDDEN",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.403.MODEL_FORBIDDEN.invalid.json"
+    },
+    {
+      "id": "createChat.response.403.CSRF_INVALID.valid",
+      "variant": "createChat.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.403.CSRF_INVALID.valid.json"
+    },
+    {
+      "id": "createChat.response.403.CSRF_INVALID.invalid",
+      "variant": "createChat.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.403.CSRF_INVALID.invalid.json"
+    },
+    {
+      "id": "createChat.response.409.IDEMPOTENCY_CONFLICT.valid",
+      "variant": "createChat.response.409.IDEMPOTENCY_CONFLICT",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.409.IDEMPOTENCY_CONFLICT.valid.json"
+    },
+    {
+      "id": "createChat.response.409.IDEMPOTENCY_CONFLICT.invalid",
+      "variant": "createChat.response.409.IDEMPOTENCY_CONFLICT",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.409.IDEMPOTENCY_CONFLICT.invalid.json"
+    },
+    {
+      "id": "createChat.response.422.VALIDATION_ERROR.valid",
+      "variant": "createChat.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.422.VALIDATION_ERROR.valid.json"
+    },
+    {
+      "id": "createChat.response.422.VALIDATION_ERROR.invalid",
+      "variant": "createChat.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.422.VALIDATION_ERROR.invalid.json"
+    },
+    {
+      "id": "createChat.response.503.MODEL_UNAVAILABLE.valid",
+      "variant": "createChat.response.503.MODEL_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.503.MODEL_UNAVAILABLE.valid.json"
+    },
+    {
+      "id": "createChat.response.503.MODEL_UNAVAILABLE.invalid",
+      "variant": "createChat.response.503.MODEL_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/createChat.response.503.MODEL_UNAVAILABLE.invalid.json"
+    },
+    {
+      "id": "getChat.response.200.valid",
+      "variant": "getChat.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "chats.schema.json#/$defs/Chat",
+      "payload_file": "examples/getChat.response.200.valid.json"
+    },
+    {
+      "id": "getChat.response.200.invalid",
+      "variant": "getChat.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "chats.schema.json#/$defs/Chat",
+      "payload_file": "examples/getChat.response.200.invalid.json"
+    },
+    {
+      "id": "getChat.response.401.AUTH_REQUIRED.valid",
+      "variant": "getChat.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getChat.response.401.AUTH_REQUIRED.valid.json"
+    },
+    {
+      "id": "getChat.response.401.AUTH_REQUIRED.invalid",
+      "variant": "getChat.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getChat.response.401.AUTH_REQUIRED.invalid.json"
+    },
+    {
+      "id": "getChat.response.401.SESSION_EXPIRED.valid",
+      "variant": "getChat.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getChat.response.401.SESSION_EXPIRED.valid.json"
+    },
+    {
+      "id": "getChat.response.401.SESSION_EXPIRED.invalid",
+      "variant": "getChat.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getChat.response.401.SESSION_EXPIRED.invalid.json"
+    },
+    {
+      "id": "getChat.response.404.RESOURCE_NOT_FOUND.valid",
+      "variant": "getChat.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getChat.response.404.RESOURCE_NOT_FOUND.valid.json"
+    },
+    {
+      "id": "getChat.response.404.RESOURCE_NOT_FOUND.invalid",
+      "variant": "getChat.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getChat.response.404.RESOURCE_NOT_FOUND.invalid.json"
+    },
+    {
+      "id": "updateChatModel.request.valid",
+      "variant": "updateChatModel.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "chats.schema.json#/$defs/UpdateChatModelRequest",
+      "payload_file": "examples/updateChatModel.request.valid.json"
+    },
+    {
+      "id": "updateChatModel.request.invalid",
+      "variant": "updateChatModel.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "chats.schema.json#/$defs/UpdateChatModelRequest",
+      "payload_file": "examples/updateChatModel.request.invalid.json"
+    },
+    {
+      "id": "updateChatModel.headers.valid",
+      "variant": "updateChatModel.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/updateChatModel.headers.valid.json"
+    },
+    {
+      "id": "updateChatModel.headers.invalid",
+      "variant": "updateChatModel.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/updateChatModel.headers.invalid.json"
+    },
+    {
+      "id": "updateChatModel.response.200.valid",
+      "variant": "updateChatModel.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "chats.schema.json#/$defs/Chat",
+      "payload_file": "examples/updateChatModel.response.200.valid.json"
+    },
+    {
+      "id": "updateChatModel.response.200.invalid",
+      "variant": "updateChatModel.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "chats.schema.json#/$defs/Chat",
+      "payload_file": "examples/updateChatModel.response.200.invalid.json"
+    },
+    {
+      "id": "updateChatModel.response.401.AUTH_REQUIRED.valid",
+      "variant": "updateChatModel.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.401.AUTH_REQUIRED.valid.json"
+    },
+    {
+      "id": "updateChatModel.response.401.AUTH_REQUIRED.invalid",
+      "variant": "updateChatModel.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.401.AUTH_REQUIRED.invalid.json"
+    },
+    {
+      "id": "updateChatModel.response.401.SESSION_EXPIRED.valid",
+      "variant": "updateChatModel.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.401.SESSION_EXPIRED.valid.json"
+    },
+    {
+      "id": "updateChatModel.response.401.SESSION_EXPIRED.invalid",
+      "variant": "updateChatModel.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.401.SESSION_EXPIRED.invalid.json"
+    },
+    {
+      "id": "updateChatModel.response.403.MODEL_FORBIDDEN.valid",
+      "variant": "updateChatModel.response.403.MODEL_FORBIDDEN",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.403.MODEL_FORBIDDEN.valid.json"
+    },
+    {
+      "id": "updateChatModel.response.403.MODEL_FORBIDDEN.invalid",
+      "variant": "updateChatModel.response.403.MODEL_FORBIDDEN",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.403.MODEL_FORBIDDEN.invalid.json"
+    },
+    {
+      "id": "updateChatModel.response.403.CSRF_INVALID.valid",
+      "variant": "updateChatModel.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.403.CSRF_INVALID.valid.json"
+    },
+    {
+      "id": "updateChatModel.response.403.CSRF_INVALID.invalid",
+      "variant": "updateChatModel.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.403.CSRF_INVALID.invalid.json"
+    },
+    {
+      "id": "updateChatModel.response.404.RESOURCE_NOT_FOUND.valid",
+      "variant": "updateChatModel.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.404.RESOURCE_NOT_FOUND.valid.json"
+    },
+    {
+      "id": "updateChatModel.response.404.RESOURCE_NOT_FOUND.invalid",
+      "variant": "updateChatModel.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.404.RESOURCE_NOT_FOUND.invalid.json"
+    },
+    {
+      "id": "updateChatModel.response.409.RUN_ACTIVE.valid",
+      "variant": "updateChatModel.response.409.RUN_ACTIVE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.409.RUN_ACTIVE.valid.json"
+    },
+    {
+      "id": "updateChatModel.response.409.RUN_ACTIVE.invalid",
+      "variant": "updateChatModel.response.409.RUN_ACTIVE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.409.RUN_ACTIVE.invalid.json"
+    },
+    {
+      "id": "updateChatModel.response.409.CHAT_VERSION_CONFLICT.valid",
+      "variant": "updateChatModel.response.409.CHAT_VERSION_CONFLICT",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.409.CHAT_VERSION_CONFLICT.valid.json"
+    },
+    {
+      "id": "updateChatModel.response.409.CHAT_VERSION_CONFLICT.invalid",
+      "variant": "updateChatModel.response.409.CHAT_VERSION_CONFLICT",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.409.CHAT_VERSION_CONFLICT.invalid.json"
+    },
+    {
+      "id": "updateChatModel.response.422.VALIDATION_ERROR.valid",
+      "variant": "updateChatModel.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.422.VALIDATION_ERROR.valid.json"
+    },
+    {
+      "id": "updateChatModel.response.422.VALIDATION_ERROR.invalid",
+      "variant": "updateChatModel.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.422.VALIDATION_ERROR.invalid.json"
+    },
+    {
+      "id": "updateChatModel.response.503.MODEL_UNAVAILABLE.valid",
+      "variant": "updateChatModel.response.503.MODEL_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.503.MODEL_UNAVAILABLE.valid.json"
+    },
+    {
+      "id": "updateChatModel.response.503.MODEL_UNAVAILABLE.invalid",
+      "variant": "updateChatModel.response.503.MODEL_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/updateChatModel.response.503.MODEL_UNAVAILABLE.invalid.json"
+    },
+    {
+      "id": "listMessages.response.200.valid",
+      "variant": "listMessages.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "chats.schema.json#/$defs/MessagePage",
+      "payload_file": "examples/listMessages.response.200.valid.json"
+    },
+    {
+      "id": "listMessages.response.200.invalid",
+      "variant": "listMessages.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "chats.schema.json#/$defs/MessagePage",
+      "payload_file": "examples/listMessages.response.200.invalid.json"
+    },
+    {
+      "id": "listMessages.response.401.AUTH_REQUIRED.valid",
+      "variant": "listMessages.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listMessages.response.401.AUTH_REQUIRED.valid.json"
+    },
+    {
+      "id": "listMessages.response.401.AUTH_REQUIRED.invalid",
+      "variant": "listMessages.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listMessages.response.401.AUTH_REQUIRED.invalid.json"
+    },
+    {
+      "id": "listMessages.response.401.SESSION_EXPIRED.valid",
+      "variant": "listMessages.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listMessages.response.401.SESSION_EXPIRED.valid.json"
+    },
+    {
+      "id": "listMessages.response.401.SESSION_EXPIRED.invalid",
+      "variant": "listMessages.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listMessages.response.401.SESSION_EXPIRED.invalid.json"
+    },
+    {
+      "id": "listMessages.response.400.INVALID_REQUEST.valid",
+      "variant": "listMessages.response.400.INVALID_REQUEST",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listMessages.response.400.INVALID_REQUEST.valid.json"
+    },
+    {
+      "id": "listMessages.response.400.INVALID_REQUEST.invalid",
+      "variant": "listMessages.response.400.INVALID_REQUEST",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listMessages.response.400.INVALID_REQUEST.invalid.json"
+    },
+    {
+      "id": "listMessages.response.404.RESOURCE_NOT_FOUND.valid",
+      "variant": "listMessages.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listMessages.response.404.RESOURCE_NOT_FOUND.valid.json"
+    },
+    {
+      "id": "listMessages.response.404.RESOURCE_NOT_FOUND.invalid",
+      "variant": "listMessages.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listMessages.response.404.RESOURCE_NOT_FOUND.invalid.json"
+    },
+    {
+      "id": "listMessages.response.422.VALIDATION_ERROR.valid",
+      "variant": "listMessages.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listMessages.response.422.VALIDATION_ERROR.valid.json"
+    },
+    {
+      "id": "listMessages.response.422.VALIDATION_ERROR.invalid",
+      "variant": "listMessages.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/listMessages.response.422.VALIDATION_ERROR.invalid.json"
+    },
+    {
+      "id": "submitTurn.request.valid",
+      "variant": "submitTurn.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "chats.schema.json#/$defs/SubmitTurnRequest",
+      "payload_file": "examples/submitTurn.request.valid.json"
+    },
+    {
+      "id": "submitTurn.request.invalid",
+      "variant": "submitTurn.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "chats.schema.json#/$defs/SubmitTurnRequest",
+      "payload_file": "examples/submitTurn.request.invalid.json"
+    },
+    {
+      "id": "submitTurn.headers.valid",
+      "variant": "submitTurn.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/submitTurn.headers.valid.json"
+    },
+    {
+      "id": "submitTurn.headers.invalid",
+      "variant": "submitTurn.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/submitTurn.headers.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.202.valid",
+      "variant": "submitTurn.response.202",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "runs.schema.json#/$defs/AcceptedTurn",
+      "payload_file": "examples/submitTurn.response.202.valid.json"
+    },
+    {
+      "id": "submitTurn.response.202.invalid",
+      "variant": "submitTurn.response.202",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "runs.schema.json#/$defs/AcceptedTurn",
+      "payload_file": "examples/submitTurn.response.202.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.401.AUTH_REQUIRED.valid",
+      "variant": "submitTurn.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.401.AUTH_REQUIRED.valid.json"
+    },
+    {
+      "id": "submitTurn.response.401.AUTH_REQUIRED.invalid",
+      "variant": "submitTurn.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.401.AUTH_REQUIRED.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.401.SESSION_EXPIRED.valid",
+      "variant": "submitTurn.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.401.SESSION_EXPIRED.valid.json"
+    },
+    {
+      "id": "submitTurn.response.401.SESSION_EXPIRED.invalid",
+      "variant": "submitTurn.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.401.SESSION_EXPIRED.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.403.MODEL_FORBIDDEN.valid",
+      "variant": "submitTurn.response.403.MODEL_FORBIDDEN",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.403.MODEL_FORBIDDEN.valid.json"
+    },
+    {
+      "id": "submitTurn.response.403.MODEL_FORBIDDEN.invalid",
+      "variant": "submitTurn.response.403.MODEL_FORBIDDEN",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.403.MODEL_FORBIDDEN.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.403.CSRF_INVALID.valid",
+      "variant": "submitTurn.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.403.CSRF_INVALID.valid.json"
+    },
+    {
+      "id": "submitTurn.response.403.CSRF_INVALID.invalid",
+      "variant": "submitTurn.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.403.CSRF_INVALID.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.404.RESOURCE_NOT_FOUND.valid",
+      "variant": "submitTurn.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.404.RESOURCE_NOT_FOUND.valid.json"
+    },
+    {
+      "id": "submitTurn.response.404.RESOURCE_NOT_FOUND.invalid",
+      "variant": "submitTurn.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.404.RESOURCE_NOT_FOUND.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.409.RUN_ACTIVE.valid",
+      "variant": "submitTurn.response.409.RUN_ACTIVE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.409.RUN_ACTIVE.valid.json"
+    },
+    {
+      "id": "submitTurn.response.409.RUN_ACTIVE.invalid",
+      "variant": "submitTurn.response.409.RUN_ACTIVE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.409.RUN_ACTIVE.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.409.CHAT_VERSION_CONFLICT.valid",
+      "variant": "submitTurn.response.409.CHAT_VERSION_CONFLICT",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.409.CHAT_VERSION_CONFLICT.valid.json"
+    },
+    {
+      "id": "submitTurn.response.409.CHAT_VERSION_CONFLICT.invalid",
+      "variant": "submitTurn.response.409.CHAT_VERSION_CONFLICT",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.409.CHAT_VERSION_CONFLICT.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.409.IDEMPOTENCY_CONFLICT.valid",
+      "variant": "submitTurn.response.409.IDEMPOTENCY_CONFLICT",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.409.IDEMPOTENCY_CONFLICT.valid.json"
+    },
+    {
+      "id": "submitTurn.response.409.IDEMPOTENCY_CONFLICT.invalid",
+      "variant": "submitTurn.response.409.IDEMPOTENCY_CONFLICT",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.409.IDEMPOTENCY_CONFLICT.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.422.VALIDATION_ERROR.valid",
+      "variant": "submitTurn.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.422.VALIDATION_ERROR.valid.json"
+    },
+    {
+      "id": "submitTurn.response.422.VALIDATION_ERROR.invalid",
+      "variant": "submitTurn.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.422.VALIDATION_ERROR.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.422.CONTEXT_LIMIT.valid",
+      "variant": "submitTurn.response.422.CONTEXT_LIMIT",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.422.CONTEXT_LIMIT.valid.json"
+    },
+    {
+      "id": "submitTurn.response.422.CONTEXT_LIMIT.invalid",
+      "variant": "submitTurn.response.422.CONTEXT_LIMIT",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.422.CONTEXT_LIMIT.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.429.RATE_LIMITED.valid",
+      "variant": "submitTurn.response.429.RATE_LIMITED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.429.RATE_LIMITED.valid.json"
+    },
+    {
+      "id": "submitTurn.response.429.RATE_LIMITED.invalid",
+      "variant": "submitTurn.response.429.RATE_LIMITED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.429.RATE_LIMITED.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.502.INFERENCE_UNAVAILABLE.valid",
+      "variant": "submitTurn.response.502.INFERENCE_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.502.INFERENCE_UNAVAILABLE.valid.json"
+    },
+    {
+      "id": "submitTurn.response.502.INFERENCE_UNAVAILABLE.invalid",
+      "variant": "submitTurn.response.502.INFERENCE_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.502.INFERENCE_UNAVAILABLE.invalid.json"
+    },
+    {
+      "id": "submitTurn.response.503.MODEL_UNAVAILABLE.valid",
+      "variant": "submitTurn.response.503.MODEL_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.503.MODEL_UNAVAILABLE.valid.json"
+    },
+    {
+      "id": "submitTurn.response.503.MODEL_UNAVAILABLE.invalid",
+      "variant": "submitTurn.response.503.MODEL_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/submitTurn.response.503.MODEL_UNAVAILABLE.invalid.json"
+    },
+    {
+      "id": "getRun.response.200.valid",
+      "variant": "getRun.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "runs.schema.json#/$defs/Run",
+      "payload_file": "examples/getRun.response.200.valid.json"
+    },
+    {
+      "id": "getRun.response.200.invalid",
+      "variant": "getRun.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "runs.schema.json#/$defs/Run",
+      "payload_file": "examples/getRun.response.200.invalid.json"
+    },
+    {
+      "id": "getRun.response.401.AUTH_REQUIRED.valid",
+      "variant": "getRun.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getRun.response.401.AUTH_REQUIRED.valid.json"
+    },
+    {
+      "id": "getRun.response.401.AUTH_REQUIRED.invalid",
+      "variant": "getRun.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getRun.response.401.AUTH_REQUIRED.invalid.json"
+    },
+    {
+      "id": "getRun.response.401.SESSION_EXPIRED.valid",
+      "variant": "getRun.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getRun.response.401.SESSION_EXPIRED.valid.json"
+    },
+    {
+      "id": "getRun.response.401.SESSION_EXPIRED.invalid",
+      "variant": "getRun.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getRun.response.401.SESSION_EXPIRED.invalid.json"
+    },
+    {
+      "id": "getRun.response.404.RESOURCE_NOT_FOUND.valid",
+      "variant": "getRun.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getRun.response.404.RESOURCE_NOT_FOUND.valid.json"
+    },
+    {
+      "id": "getRun.response.404.RESOURCE_NOT_FOUND.invalid",
+      "variant": "getRun.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/getRun.response.404.RESOURCE_NOT_FOUND.invalid.json"
+    },
+    {
+      "id": "streamRunEvents.response.200.valid",
+      "variant": "streamRunEvents.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "literal:string",
+      "payload_file": "examples/streamRunEvents.response.200.valid.json"
+    },
+    {
+      "id": "streamRunEvents.response.200.invalid",
+      "variant": "streamRunEvents.response.200",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "literal:string",
+      "payload_file": "examples/streamRunEvents.response.200.invalid.json"
+    },
+    {
+      "id": "streamRunEvents.response.401.AUTH_REQUIRED.valid",
+      "variant": "streamRunEvents.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.401.AUTH_REQUIRED.valid.json"
+    },
+    {
+      "id": "streamRunEvents.response.401.AUTH_REQUIRED.invalid",
+      "variant": "streamRunEvents.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.401.AUTH_REQUIRED.invalid.json"
+    },
+    {
+      "id": "streamRunEvents.response.401.SESSION_EXPIRED.valid",
+      "variant": "streamRunEvents.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.401.SESSION_EXPIRED.valid.json"
+    },
+    {
+      "id": "streamRunEvents.response.401.SESSION_EXPIRED.invalid",
+      "variant": "streamRunEvents.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.401.SESSION_EXPIRED.invalid.json"
+    },
+    {
+      "id": "streamRunEvents.response.400.INVALID_EVENT_CURSOR.valid",
+      "variant": "streamRunEvents.response.400.INVALID_EVENT_CURSOR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.400.INVALID_EVENT_CURSOR.valid.json"
+    },
+    {
+      "id": "streamRunEvents.response.400.INVALID_EVENT_CURSOR.invalid",
+      "variant": "streamRunEvents.response.400.INVALID_EVENT_CURSOR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.400.INVALID_EVENT_CURSOR.invalid.json"
+    },
+    {
+      "id": "streamRunEvents.response.404.RESOURCE_NOT_FOUND.valid",
+      "variant": "streamRunEvents.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.404.RESOURCE_NOT_FOUND.valid.json"
+    },
+    {
+      "id": "streamRunEvents.response.404.RESOURCE_NOT_FOUND.invalid",
+      "variant": "streamRunEvents.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.404.RESOURCE_NOT_FOUND.invalid.json"
+    },
+    {
+      "id": "streamRunEvents.response.410.EVENTS_EXPIRED.valid",
+      "variant": "streamRunEvents.response.410.EVENTS_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.410.EVENTS_EXPIRED.valid.json"
+    },
+    {
+      "id": "streamRunEvents.response.410.EVENTS_EXPIRED.invalid",
+      "variant": "streamRunEvents.response.410.EVENTS_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.410.EVENTS_EXPIRED.invalid.json"
+    },
+    {
+      "id": "streamRunEvents.response.503.SERVICE_UNAVAILABLE.valid",
+      "variant": "streamRunEvents.response.503.SERVICE_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.503.SERVICE_UNAVAILABLE.valid.json"
+    },
+    {
+      "id": "streamRunEvents.response.503.SERVICE_UNAVAILABLE.invalid",
+      "variant": "streamRunEvents.response.503.SERVICE_UNAVAILABLE",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/streamRunEvents.response.503.SERVICE_UNAVAILABLE.invalid.json"
+    },
+    {
+      "id": "cancelRun.request.valid",
+      "variant": "cancelRun.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/EmptyObject",
+      "payload_file": "examples/cancelRun.request.valid.json"
+    },
+    {
+      "id": "cancelRun.request.invalid",
+      "variant": "cancelRun.request",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/EmptyObject",
+      "payload_file": "examples/cancelRun.request.invalid.json"
+    },
+    {
+      "id": "cancelRun.headers.valid",
+      "variant": "cancelRun.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/cancelRun.headers.valid.json"
+    },
+    {
+      "id": "cancelRun.headers.invalid",
+      "variant": "cancelRun.headers",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "auth.schema.json#/$defs/MutationHeaders",
+      "payload_file": "examples/cancelRun.headers.invalid.json"
+    },
+    {
+      "id": "cancelRun.response.202.valid",
+      "variant": "cancelRun.response.202",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "runs.schema.json#/$defs/RunResponse",
+      "payload_file": "examples/cancelRun.response.202.valid.json"
+    },
+    {
+      "id": "cancelRun.response.202.invalid",
+      "variant": "cancelRun.response.202",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "runs.schema.json#/$defs/RunResponse",
+      "payload_file": "examples/cancelRun.response.202.invalid.json"
+    },
+    {
+      "id": "cancelRun.response.401.AUTH_REQUIRED.valid",
+      "variant": "cancelRun.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/cancelRun.response.401.AUTH_REQUIRED.valid.json"
+    },
+    {
+      "id": "cancelRun.response.401.AUTH_REQUIRED.invalid",
+      "variant": "cancelRun.response.401.AUTH_REQUIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/cancelRun.response.401.AUTH_REQUIRED.invalid.json"
+    },
+    {
+      "id": "cancelRun.response.401.SESSION_EXPIRED.valid",
+      "variant": "cancelRun.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/cancelRun.response.401.SESSION_EXPIRED.valid.json"
+    },
+    {
+      "id": "cancelRun.response.401.SESSION_EXPIRED.invalid",
+      "variant": "cancelRun.response.401.SESSION_EXPIRED",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/cancelRun.response.401.SESSION_EXPIRED.invalid.json"
+    },
+    {
+      "id": "cancelRun.response.403.CSRF_INVALID.valid",
+      "variant": "cancelRun.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/cancelRun.response.403.CSRF_INVALID.valid.json"
+    },
+    {
+      "id": "cancelRun.response.403.CSRF_INVALID.invalid",
+      "variant": "cancelRun.response.403.CSRF_INVALID",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/cancelRun.response.403.CSRF_INVALID.invalid.json"
+    },
+    {
+      "id": "cancelRun.response.404.RESOURCE_NOT_FOUND.valid",
+      "variant": "cancelRun.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/cancelRun.response.404.RESOURCE_NOT_FOUND.valid.json"
+    },
+    {
+      "id": "cancelRun.response.404.RESOURCE_NOT_FOUND.invalid",
+      "variant": "cancelRun.response.404.RESOURCE_NOT_FOUND",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/cancelRun.response.404.RESOURCE_NOT_FOUND.invalid.json"
+    },
+    {
+      "id": "cancelRun.response.422.VALIDATION_ERROR.valid",
+      "variant": "cancelRun.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/cancelRun.response.422.VALIDATION_ERROR.valid.json"
+    },
+    {
+      "id": "cancelRun.response.422.VALIDATION_ERROR.invalid",
+      "variant": "cancelRun.response.422.VALIDATION_ERROR",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "errors.schema.json#/$defs/ApiError",
+      "payload_file": "examples/cancelRun.response.422.VALIDATION_ERROR.invalid.json"
+    },
+    {
+      "id": "event.run.started.valid",
+      "variant": "event.run.started",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "events.schema.json#/$defs/run_started",
+      "payload_file": "examples/event.run.started.valid.json"
+    },
+    {
+      "id": "event.run.started.invalid",
+      "variant": "event.run.started",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "events.schema.json#/$defs/run_started",
+      "payload_file": "examples/event.run.started.invalid.json"
+    },
+    {
+      "id": "event.message.delta.valid",
+      "variant": "event.message.delta",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "events.schema.json#/$defs/message_delta",
+      "payload_file": "examples/event.message.delta.valid.json"
+    },
+    {
+      "id": "event.message.delta.invalid",
+      "variant": "event.message.delta",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "events.schema.json#/$defs/message_delta",
+      "payload_file": "examples/event.message.delta.invalid.json"
+    },
+    {
+      "id": "event.message.completed.valid",
+      "variant": "event.message.completed",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "events.schema.json#/$defs/message_completed",
+      "payload_file": "examples/event.message.completed.valid.json"
+    },
+    {
+      "id": "event.message.completed.invalid",
+      "variant": "event.message.completed",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "events.schema.json#/$defs/message_completed",
+      "payload_file": "examples/event.message.completed.invalid.json"
+    },
+    {
+      "id": "event.run.completed.valid",
+      "variant": "event.run.completed",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "events.schema.json#/$defs/run_completed",
+      "payload_file": "examples/event.run.completed.valid.json"
+    },
+    {
+      "id": "event.run.completed.invalid",
+      "variant": "event.run.completed",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "events.schema.json#/$defs/run_completed",
+      "payload_file": "examples/event.run.completed.invalid.json"
+    },
+    {
+      "id": "event.run.failed.valid",
+      "variant": "event.run.failed",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "events.schema.json#/$defs/run_failed",
+      "payload_file": "examples/event.run.failed.valid.json"
+    },
+    {
+      "id": "event.run.failed.invalid",
+      "variant": "event.run.failed",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "events.schema.json#/$defs/run_failed",
+      "payload_file": "examples/event.run.failed.invalid.json"
+    },
+    {
+      "id": "event.run.cancelled.valid",
+      "variant": "event.run.cancelled",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "valid",
+      "schema_ref": "events.schema.json#/$defs/run_cancelled",
+      "payload_file": "examples/event.run.cancelled.valid.json"
+    },
+    {
+      "id": "event.run.cancelled.invalid",
+      "variant": "event.run.cancelled",
+      "baseline_version": "0.1.0-provisional.1",
+      "kind": "schema",
+      "expected": "invalid",
+      "schema_ref": "events.schema.json#/$defs/run_cancelled",
+      "payload_file": "examples/event.run.cancelled.invalid.json"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "login_rotation",
+      "kind": "scenario",
+      "fixture": "examples/scenario.login_rotation.json",
+      "observed": false
+    },
+    {
+      "id": "invalid_credentials",
+      "kind": "scenario",
+      "fixture": "examples/scenario.invalid_credentials.json",
+      "observed": false
+    },
+    {
+      "id": "csrf_rejection",
+      "kind": "scenario",
+      "fixture": "examples/scenario.csrf_rejection.json",
+      "observed": false
+    },
+    {
+      "id": "origin_rejection",
+      "kind": "scenario",
+      "fixture": "examples/scenario.origin_rejection.json",
+      "observed": false
+    },
+    {
+      "id": "session_expiry",
+      "kind": "scenario",
+      "fixture": "examples/scenario.session_expiry.json",
+      "observed": false
+    },
+    {
+      "id": "logout_unconfirmed",
+      "kind": "scenario",
+      "fixture": "examples/scenario.logout_unconfirmed.json",
+      "observed": false
+    },
+    {
+      "id": "foreign_resource",
+      "kind": "scenario",
+      "fixture": "examples/scenario.foreign_resource.json",
+      "observed": false
+    },
+    {
+      "id": "forbidden_model",
+      "kind": "scenario",
+      "fixture": "examples/scenario.forbidden_model.json",
+      "observed": false
+    },
+    {
+      "id": "stale_chat_version",
+      "kind": "scenario",
+      "fixture": "examples/scenario.stale_chat_version.json",
+      "observed": false
+    },
+    {
+      "id": "idempotent_retry",
+      "kind": "scenario",
+      "fixture": "examples/scenario.idempotent_retry.json",
+      "observed": false
+    },
+    {
+      "id": "changed_body_conflict",
+      "kind": "scenario",
+      "fixture": "examples/scenario.changed_body_conflict.json",
+      "observed": false
+    },
+    {
+      "id": "concurrent_action",
+      "kind": "scenario",
+      "fixture": "examples/scenario.concurrent_action.json",
+      "observed": false
+    },
+    {
+      "id": "cancel_race",
+      "kind": "scenario",
+      "fixture": "examples/scenario.cancel_race.json",
+      "observed": false
+    },
+    {
+      "id": "snapshot_watermark",
+      "kind": "scenario",
+      "fixture": "examples/scenario.snapshot_watermark.json",
+      "observed": false
+    },
+    {
+      "id": "replay_gap",
+      "kind": "scenario",
+      "fixture": "examples/scenario.replay_gap.json",
+      "observed": false
+    },
+    {
+      "id": "replay_expired",
+      "kind": "scenario",
+      "fixture": "examples/scenario.replay_expired.json",
+      "observed": false
+    },
+    {
+      "id": "terminal_eof",
+      "kind": "scenario",
+      "fixture": "examples/scenario.terminal_eof.json",
+      "observed": false
+    },
+    {
+      "id": "accepted_restart",
+      "kind": "scenario",
+      "fixture": "examples/scenario.accepted_restart.json",
+      "observed": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "run_id": "run-fixture",
+  "seq": 0,
+  "type": "message.delta",
+  "message_id": "message-assistant",
+  "delta": "Demo text"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "logout_unconfirmed",
+  "initial_state": "Authenticated session; transport failure enabled",
+  "action": "POST /auth/logout while response is lost",
+  "expected": {
+    "status": null,
+    "error_code": null,
+    "effects": [
+      "UI reports unconfirmed sign out",
+      "Retry revokes context",
+      "Network failure alone does not claim revocation"
+    ]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

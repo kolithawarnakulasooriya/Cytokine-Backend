@@ -1,0 +1,16 @@
+{
+  "name": "terminal_eof",
+  "initial_state": "Partial stream; run remains active",
+  "action": "Close stream before terminal event",
+  "expected": {
+    "status": 200,
+    "error_code": null,
+    "effects": [
+      "EOF is interruption, not success",
+      "Run lock remains until authoritative terminal state",
+      "Snapshot/reconnect uses message watermark"
+    ]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

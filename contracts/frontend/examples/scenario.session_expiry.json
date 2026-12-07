@@ -1,0 +1,15 @@
+{
+  "name": "session_expiry",
+  "initial_state": "Session idle for 29 minutes; no writes",
+  "action": "GET session; advance past 30 idle minutes; GET session",
+  "expected": {
+    "status": 401,
+    "error_code": "AUTH_REQUIRED",
+    "effects": [
+      "Reads do not renew idle expiry",
+      "Private client state clears on current-generation 401"
+    ]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

@@ -1,0 +1,15 @@
+{
+  "name": "replay_gap",
+  "initial_state": "Materialized seq 1; replay delivers seq 3",
+  "action": "Detect sequence gap and fetch snapshots",
+  "expected": {
+    "status": 200,
+    "error_code": null,
+    "effects": [
+      "No out-of-order delta is appended",
+      "Snapshot resets content and cursor coherently"
+    ]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

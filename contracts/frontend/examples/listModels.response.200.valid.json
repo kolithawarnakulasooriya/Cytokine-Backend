@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "demo-reasoning",
+      "name": "Cytokine Reasoning (Demo)",
+      "provider": "Local demo",
+      "available": true,
+      "context_window": 8192,
+      "capabilities": {
+        "chat": true,
+        "streaming": true
+      }
+    }
+  ],
+  "default_model_id": "demo-reasoning"
+}

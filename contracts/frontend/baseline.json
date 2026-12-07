@@ -1,0 +1,42 @@
+{
+  "version": "0.1.0-provisional.1",
+  "status": "provisional",
+  "initial_adoption": true,
+  "previous": null,
+  "sources": ["docs/APIS.md", "specs/001-initialize-frontend/contracts/README.md"],
+  "acknowledgments": [],
+  "required_scenarios": [
+    "login_rotation",
+    "invalid_credentials",
+    "csrf_rejection",
+    "origin_rejection",
+    "session_expiry",
+    "logout_unconfirmed",
+    "foreign_resource",
+    "forbidden_model",
+    "stale_chat_version",
+    "idempotent_retry",
+    "changed_body_conflict",
+    "concurrent_action",
+    "cancel_race",
+    "snapshot_watermark",
+    "replay_gap",
+    "replay_expired",
+    "terminal_eof",
+    "accepted_restart"
+  ],
+  "provenance": {
+    "source_date": "2026-12-05",
+    "generator": "scripts/contracts/generate.ts",
+    "type_generator": "openapi-typescript 7.13.0 (tooling/contracts TypeScript 5.9.3)",
+    "runtime_validator_generator": "Ajv 8.20.0 standalone ESM",
+    "agreement": "Provisional local adoption only; no backend acknowledgment",
+    "live_blockers": [
+      "BFF owner and endpoint",
+      "Provisioned test accounts",
+      "Actual model catalog/inference",
+      "Durable accepted-run dispatch and replay",
+      "HTTPS edge and rollback evidence"
+    ]
+  }
+}

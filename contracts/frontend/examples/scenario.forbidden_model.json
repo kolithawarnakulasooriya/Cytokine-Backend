@@ -1,0 +1,12 @@
+{
+  "name": "forbidden_model",
+  "initial_state": "Authenticated owner; model absent from catalog",
+  "action": "POST turn or PATCH model with unauthorized ID",
+  "expected": {
+    "status": 403,
+    "error_code": "MODEL_FORBIDDEN",
+    "effects": ["No run or model change is committed"]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

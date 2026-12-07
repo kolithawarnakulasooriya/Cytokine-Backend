@@ -1,0 +1,12 @@
+{
+  "name": "replay_expired",
+  "initial_state": "Replay retention expired for terminal run",
+  "action": "GET events with old cursor",
+  "expected": {
+    "status": 410,
+    "error_code": "EVENTS_EXPIRED",
+    "effects": ["Snapshot restores stored outcome", "No regeneration or false completion"]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

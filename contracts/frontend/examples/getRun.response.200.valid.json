@@ -1,0 +1,11 @@
+{
+  "id": "run-fixture",
+  "chat_id": "chat-fixture",
+  "assistant_message_id": "message-assistant",
+  "model_id": "demo-reasoning",
+  "status": "queued",
+  "last_event_seq": 0,
+  "error": null,
+  "created_at": "2026-12-05T12:00:00Z",
+  "updated_at": "2026-12-05T12:00:00Z"
+}

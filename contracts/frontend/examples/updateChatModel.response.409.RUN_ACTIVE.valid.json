@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "RUN_ACTIVE",
+    "message": "Safe fixture error.",
+    "request_id": "fixture-request",
+    "retryable": false
+  }
+}

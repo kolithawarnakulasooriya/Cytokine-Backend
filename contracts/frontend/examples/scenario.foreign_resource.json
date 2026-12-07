@@ -1,0 +1,12 @@
+{
+  "name": "foreign_resource",
+  "initial_state": "Two users; chat/run belongs to first",
+  "action": "Second user GET chat/messages/run/events or mutates first resource",
+  "expected": {
+    "status": 404,
+    "error_code": "RESOURCE_NOT_FOUND",
+    "effects": ["No foreign metadata or text is disclosed", "No foreign state changes"]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

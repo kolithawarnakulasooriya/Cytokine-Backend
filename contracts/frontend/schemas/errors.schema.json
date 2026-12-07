@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cytokine.invalid/schemas/errors.schema.json",
+  "$defs": {
+    "ApiError": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_REQUEST",
+                "INVALID_EVENT_CURSOR",
+                "AUTH_REQUIRED",
+                "INVALID_CREDENTIALS",
+                "SESSION_EXPIRED",
+                "CSRF_INVALID",
+                "MODEL_FORBIDDEN",
+                "RESOURCE_NOT_FOUND",
+                "RUN_ACTIVE",
+                "CHAT_VERSION_CONFLICT",
+                "IDEMPOTENCY_CONFLICT",
+                "EVENTS_EXPIRED",
+                "VALIDATION_ERROR",
+                "CONTEXT_LIMIT",
+                "RATE_LIMITED",
+                "INFERENCE_UNAVAILABLE",
+                "MODEL_UNAVAILABLE",
+                "SERVICE_UNAVAILABLE",
+                "RUN_TIMEOUT"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "request_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          },
+          "required": ["code", "message", "request_id", "retryable"],
+          "additionalProperties": true
+        }
+      },
+      "required": ["error"],
+      "additionalProperties": true
+    },
+    "RunError": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "INVALID_REQUEST",
+            "INVALID_EVENT_CURSOR",
+            "AUTH_REQUIRED",
+            "INVALID_CREDENTIALS",
+            "SESSION_EXPIRED",
+            "CSRF_INVALID",
+            "MODEL_FORBIDDEN",
+            "RESOURCE_NOT_FOUND",
+            "RUN_ACTIVE",
+            "CHAT_VERSION_CONFLICT",
+            "IDEMPOTENCY_CONFLICT",
+            "EVENTS_EXPIRED",
+            "VALIDATION_ERROR",
+            "CONTEXT_LIMIT",
+            "RATE_LIMITED",
+            "INFERENCE_UNAVAILABLE",
+            "MODEL_UNAVAILABLE",
+            "SERVICE_UNAVAILABLE",
+            "RUN_TIMEOUT"
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": ["code", "message"],
+      "additionalProperties": true
+    }
+  }
+}

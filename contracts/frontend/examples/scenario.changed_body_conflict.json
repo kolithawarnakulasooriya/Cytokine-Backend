@@ -1,0 +1,12 @@
+{
+  "name": "changed_body_conflict",
+  "initial_state": "Accepted action recorded for key",
+  "action": "Repeat same key with changed content or array order",
+  "expected": {
+    "status": 409,
+    "error_code": "IDEMPOTENCY_CONFLICT",
+    "effects": ["No second run or message"]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

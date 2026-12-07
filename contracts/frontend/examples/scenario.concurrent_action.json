@@ -1,0 +1,12 @@
+{
+  "name": "concurrent_action",
+  "initial_state": "No action recorded; owned idle chat",
+  "action": "Submit two concurrent requests with identical scope/key/body",
+  "expected": {
+    "status": 202,
+    "error_code": null,
+    "effects": ["Both receive original acknowledgment", "One atomic acceptance and dispatch intent"]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

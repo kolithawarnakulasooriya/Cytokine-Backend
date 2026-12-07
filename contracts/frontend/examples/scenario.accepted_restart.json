@@ -1,0 +1,16 @@
+{
+  "name": "accepted_restart",
+  "initial_state": "Actual durable BFF/inference integration; accepted nonterminal turn",
+  "action": "Owner-authorized service restart after acceptance",
+  "expected": {
+    "status": null,
+    "error_code": null,
+    "effects": [
+      "Accepted turn remains durable",
+      "Run resumes or fails authoritatively before deadline",
+      "Exactly one committed action; no duplicate dispatch effects"
+    ]
+  },
+  "evidence_required": "Actual BFF, inference, restart and owner evidence",
+  "observed": false
+}

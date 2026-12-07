@@ -1,0 +1,7 @@
+{
+  "run_id": "run-fixture",
+  "seq": 0,
+  "type": "run.completed",
+  "message_id": "message-assistant",
+  "chat_version": 3
+}

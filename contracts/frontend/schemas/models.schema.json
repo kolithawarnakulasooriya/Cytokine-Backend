@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cytokine.invalid/schemas/models.schema.json",
+  "$defs": {
+    "Model": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "context_window": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "chat": {
+              "type": "boolean"
+            },
+            "streaming": {
+              "type": "boolean"
+            }
+          },
+          "required": ["chat", "streaming"],
+          "additionalProperties": true
+        }
+      },
+      "required": ["id", "name", "provider", "available", "context_window", "capabilities"],
+      "additionalProperties": true
+    },
+    "ModelCatalog": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Model"
+          }
+        },
+        "default_model_id": {
+          "type": ["string", "null"]
+        }
+      },
+      "required": ["items", "default_model_id"],
+      "additionalProperties": true
+    }
+  }
+}

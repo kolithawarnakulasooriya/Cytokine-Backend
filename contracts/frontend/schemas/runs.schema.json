@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cytokine.invalid/schemas/runs.schema.json",
+  "$defs": {
+    "Run": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chat_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assistant_message_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": ["queued", "running", "cancelling", "completed", "failed", "cancelled"]
+        },
+        "last_event_seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "errors.schema.json#/$defs/RunError"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "chat_id",
+        "assistant_message_id",
+        "model_id",
+        "status",
+        "last_event_seq",
+        "error",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "error": {
+                "$ref": "errors.schema.json#/$defs/RunError"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "error": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "RunResponse": {
+      "type": "object",
+      "properties": {
+        "run": {
+          "$ref": "#/$defs/Run"
+        }
+      },
+      "required": ["run"],
+      "additionalProperties": true
+    },
+    "AcceptedTurn": {
+      "type": "object",
+      "properties": {
+        "chat": {
+          "$ref": "chats.schema.json#/$defs/Chat"
+        },
+        "user_message": {
+          "$ref": "chats.schema.json#/$defs/UserMessage"
+        },
+        "assistant_message": {
+          "$ref": "chats.schema.json#/$defs/AssistantMessage"
+        },
+        "run": {
+          "$ref": "#/$defs/Run"
+        }
+      },
+      "required": ["chat", "user_message", "assistant_message", "run"],
+      "additionalProperties": true
+    }
+  }
+}

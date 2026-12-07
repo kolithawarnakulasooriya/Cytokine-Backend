@@ -1,0 +1,7 @@
+{
+  "run_id": "run-fixture",
+  "seq": 1,
+  "type": "message.completed",
+  "message_id": "message-assistant",
+  "content": "Demo text"
+}

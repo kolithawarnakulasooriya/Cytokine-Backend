@@ -1,0 +1,16 @@
+{
+  "name": "login_rotation",
+  "initial_state": "Anonymous cookie and pre-login CSRF",
+  "action": "POST /auth/login with correct credentials",
+  "expected": {
+    "status": 200,
+    "error_code": null,
+    "effects": [
+      "Cookie ID and CSRF rotate",
+      "Old anonymous context is revoked",
+      "No session ID is returned in JSON"
+    ]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

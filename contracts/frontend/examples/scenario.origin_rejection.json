@@ -1,0 +1,12 @@
+{
+  "name": "origin_rejection",
+  "initial_state": "Authenticated session and correct CSRF",
+  "action": "POST /auth/logout from a foreign Origin",
+  "expected": {
+    "status": 403,
+    "error_code": "CSRF_INVALID",
+    "effects": ["Session is not revoked"]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

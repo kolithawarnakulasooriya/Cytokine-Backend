@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "AUTH_REQUIRED",
+    "message": "Safe fixture error.",
+    "request_id": "fixture-request",
+    "retryable": false
+  }
+}

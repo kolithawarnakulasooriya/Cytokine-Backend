@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "id": "chat-fixture",
+      "title": "Architecture discussion",
+      "model_id": "demo-reasoning",
+      "version": 1,
+      "active_run_id": null,
+      "created_at": "2026-12-05T12:00:00Z",
+      "updated_at": "2026-12-05T12:00:00Z"
+    }
+  ],
+  "next_cursor": null
+}

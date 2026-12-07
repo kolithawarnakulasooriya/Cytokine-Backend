@@ -1,0 +1,1192 @@
+{
+  'openapi': '3.1.0',
+  'info': { 'title': 'Cytokine Browser API', 'version': '0.1.0-provisional.1' },
+  'servers': [{ 'url': '/api/v1' }],
+  'paths':
+    {
+      '/auth/csrf':
+        {
+          'get':
+            {
+              'operationId': 'getCsrf',
+              'summary': 'getCsrf',
+              'security': [],
+              'parameters': [],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                { '$ref': './schemas/auth.schema.json#/$defs/CsrfResponse' },
+                            },
+                        },
+                      'headers':
+                        {
+                          'Set-Cookie':
+                            {
+                              'description': 'Opaque session context; production attributes are mandatory',
+                              'schema': { 'type': 'string' },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+      '/auth/login':
+        {
+          'post':
+            {
+              'operationId': 'login',
+              'summary': 'login',
+              'security': [],
+              'parameters':
+                [
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'X-CSRF-Token',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                ],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/auth.schema.json#/$defs/SessionView' },
+                            },
+                        },
+                      'headers':
+                        {
+                          'Set-Cookie':
+                            {
+                              'description': 'Opaque session context; production attributes are mandatory',
+                              'schema': { 'type': 'string' },
+                            },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['INVALID_CREDENTIALS'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['CSRF_INVALID'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['VALIDATION_ERROR'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['RATE_LIMITED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        { 'schema': { '$ref': './schemas/auth.schema.json#/$defs/LoginRequest' } },
+                    },
+                },
+            },
+        },
+      '/auth/session':
+        {
+          'get':
+            {
+              'operationId': 'getSession',
+              'summary': 'getSession',
+              'security': [{ 'CookieSession': [] }],
+              'parameters': [],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/auth.schema.json#/$defs/SessionView' },
+                            },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['AUTH_REQUIRED', 'SESSION_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+      '/auth/logout':
+        {
+          'post':
+            {
+              'operationId': 'logout',
+              'summary': 'logout',
+              'security': [],
+              'parameters':
+                [
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': false,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'X-CSRF-Token',
+                    'in': 'header',
+                    'required': false,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                ],
+              'responses':
+                {
+                  '204':
+                    {
+                      'description': 'Success',
+                      'headers':
+                        {
+                          'Set-Cookie':
+                            {
+                              'description': 'Opaque session context; production attributes are mandatory',
+                              'schema': { 'type': 'string' },
+                            },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['CSRF_INVALID'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        { 'schema': { '$ref': './schemas/auth.schema.json#/$defs/EmptyObject' } },
+                    },
+                },
+            },
+        },
+      '/models':
+        {
+          'get':
+            {
+              'operationId': 'listModels',
+              'summary': 'listModels',
+              'security': [{ 'CookieSession': [] }],
+              'parameters': [],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                { '$ref': './schemas/models.schema.json#/$defs/ModelCatalog' },
+                            },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['AUTH_REQUIRED', 'SESSION_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '503':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['SERVICE_UNAVAILABLE'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+      '/chats':
+        {
+          'get':
+            {
+              'operationId': 'listChats',
+              'summary': 'listChats',
+              'security': [{ 'CookieSession': [] }],
+              'parameters':
+                [
+                  {
+                    'name': 'limit',
+                    'in': 'query',
+                    'required': false,
+                    'schema': { 'type': 'integer', 'minimum': 1, 'maximum': 100, 'default': 30 },
+                  },
+                  {
+                    'name': 'cursor',
+                    'in': 'query',
+                    'required': false,
+                    'schema': { 'type': 'string' },
+                  },
+                  {
+                    'name': 'q',
+                    'in': 'query',
+                    'required': false,
+                    'schema': { 'type': 'string', 'maxLength': 100 },
+                  },
+                ],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': './schemas/chats.schema.json#/$defs/ChatPage' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['AUTH_REQUIRED', 'SESSION_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['INVALID_REQUEST'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['VALIDATION_ERROR'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+            },
+          'post':
+            {
+              'operationId': 'createChat',
+              'summary': 'createChat',
+              'security': [{ 'CookieSession': [] }],
+              'parameters':
+                [
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'X-CSRF-Token',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'Idempotency-Key',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                ],
+              'responses':
+                {
+                  '201':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': './schemas/chats.schema.json#/$defs/Chat' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['AUTH_REQUIRED', 'SESSION_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['MODEL_FORBIDDEN', 'CSRF_INVALID'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['IDEMPOTENCY_CONFLICT'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['VALIDATION_ERROR'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '503':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['MODEL_UNAVAILABLE'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        {
+                          'schema':
+                            { '$ref': './schemas/chats.schema.json#/$defs/CreateChatRequest' },
+                        },
+                    },
+                },
+            },
+        },
+      '/chats/{chat_id}':
+        {
+          'get':
+            {
+              'operationId': 'getChat',
+              'summary': 'getChat',
+              'security': [{ 'CookieSession': [] }],
+              'parameters':
+                [
+                  {
+                    'name': 'chat_id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                ],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': './schemas/chats.schema.json#/$defs/Chat' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['AUTH_REQUIRED', 'SESSION_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['RESOURCE_NOT_FOUND'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+            },
+          'patch':
+            {
+              'operationId': 'updateChatModel',
+              'summary': 'updateChatModel',
+              'security': [{ 'CookieSession': [] }],
+              'parameters':
+                [
+                  {
+                    'name': 'chat_id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'X-CSRF-Token',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                ],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': './schemas/chats.schema.json#/$defs/Chat' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['AUTH_REQUIRED', 'SESSION_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['MODEL_FORBIDDEN', 'CSRF_INVALID'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['RESOURCE_NOT_FOUND'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['RUN_ACTIVE', 'CHAT_VERSION_CONFLICT'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['VALIDATION_ERROR'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '503':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['MODEL_UNAVAILABLE'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        {
+                          'schema':
+                            { '$ref': './schemas/chats.schema.json#/$defs/UpdateChatModelRequest' },
+                        },
+                    },
+                },
+            },
+        },
+      '/chats/{chat_id}/messages':
+        {
+          'get':
+            {
+              'operationId': 'listMessages',
+              'summary': 'listMessages',
+              'security': [{ 'CookieSession': [] }],
+              'parameters':
+                [
+                  {
+                    'name': 'chat_id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'limit',
+                    'in': 'query',
+                    'required': false,
+                    'schema': { 'type': 'integer', 'minimum': 1, 'maximum': 100, 'default': 50 },
+                  },
+                  {
+                    'name': 'before',
+                    'in': 'query',
+                    'required': false,
+                    'schema': { 'type': 'string' },
+                  },
+                ],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                { '$ref': './schemas/chats.schema.json#/$defs/MessagePage' },
+                            },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['AUTH_REQUIRED', 'SESSION_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['INVALID_REQUEST'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['RESOURCE_NOT_FOUND'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['VALIDATION_ERROR'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+            },
+          'post':
+            {
+              'operationId': 'submitTurn',
+              'summary': 'submitTurn',
+              'security': [{ 'CookieSession': [] }],
+              'parameters':
+                [
+                  {
+                    'name': 'chat_id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'X-CSRF-Token',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'Idempotency-Key',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                ],
+              'responses':
+                {
+                  '202':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                { '$ref': './schemas/runs.schema.json#/$defs/AcceptedTurn' },
+                            },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['AUTH_REQUIRED', 'SESSION_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['MODEL_FORBIDDEN', 'CSRF_INVALID'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['RESOURCE_NOT_FOUND'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes':
+                        ['RUN_ACTIVE', 'CHAT_VERSION_CONFLICT', 'IDEMPOTENCY_CONFLICT'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['VALIDATION_ERROR', 'CONTEXT_LIMIT'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['RATE_LIMITED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '502':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['INFERENCE_UNAVAILABLE'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '503':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['MODEL_UNAVAILABLE'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        {
+                          'schema':
+                            { '$ref': './schemas/chats.schema.json#/$defs/SubmitTurnRequest' },
+                        },
+                    },
+                },
+            },
+        },
+      '/runs/{run_id}':
+        {
+          'get':
+            {
+              'operationId': 'getRun',
+              'summary': 'getRun',
+              'security': [{ 'CookieSession': [] }],
+              'parameters':
+                [
+                  {
+                    'name': 'run_id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                ],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': './schemas/runs.schema.json#/$defs/Run' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['AUTH_REQUIRED', 'SESSION_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['RESOURCE_NOT_FOUND'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+      '/runs/{run_id}/events':
+        {
+          'get':
+            {
+              'operationId': 'streamRunEvents',
+              'summary': 'streamRunEvents',
+              'security': [{ 'CookieSession': [] }],
+              'parameters':
+                [
+                  {
+                    'name': 'run_id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  { 'name': 'after', 'in': 'query', 'schema': { 'type': 'integer', 'minimum': 0 } },
+                  {
+                    'name': 'Last-Event-ID',
+                    'in': 'header',
+                    'schema': { 'type': 'string', 'pattern': '^[0-9]+$' },
+                  },
+                ],
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content': { 'text/event-stream': { 'schema': { 'type': 'string' } } },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['AUTH_REQUIRED', 'SESSION_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['INVALID_EVENT_CURSOR'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['RESOURCE_NOT_FOUND'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '410':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['EVENTS_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '503':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['SERVICE_UNAVAILABLE'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+      '/runs/{run_id}/cancel':
+        {
+          'post':
+            {
+              'operationId': 'cancelRun',
+              'summary': 'cancelRun',
+              'security': [{ 'CookieSession': [] }],
+              'parameters':
+                [
+                  {
+                    'name': 'run_id',
+                    'in': 'path',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'Origin',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                  {
+                    'name': 'X-CSRF-Token',
+                    'in': 'header',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1 },
+                  },
+                ],
+              'responses':
+                {
+                  '202':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/runs.schema.json#/$defs/RunResponse' },
+                            },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['AUTH_REQUIRED', 'SESSION_EXPIRED'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['CSRF_INVALID'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['RESOURCE_NOT_FOUND'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Safe error',
+                      'x-error-codes': ['VALIDATION_ERROR'],
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+                            },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        { 'schema': { '$ref': './schemas/auth.schema.json#/$defs/EmptyObject' } },
+                    },
+                },
+            },
+        },
+    },
+  'components':
+    {
+      'securitySchemes':
+        {
+          'CookieSession': { 'type': 'apiKey', 'in': 'cookie', 'name': '__Host-cytokine_session' },
+        },
+      'schemas':
+        {
+          'User': { '$ref': './schemas/auth.schema.json#/$defs/User' },
+          'SessionView': { '$ref': './schemas/auth.schema.json#/$defs/SessionView' },
+          'CsrfResponse': { '$ref': './schemas/auth.schema.json#/$defs/CsrfResponse' },
+          'LoginRequest': { '$ref': './schemas/auth.schema.json#/$defs/LoginRequest' },
+          'EmptyObject': { '$ref': './schemas/auth.schema.json#/$defs/EmptyObject' },
+          'MutationHeaders': { '$ref': './schemas/auth.schema.json#/$defs/MutationHeaders' },
+          'ApiError': { '$ref': './schemas/errors.schema.json#/$defs/ApiError' },
+          'RunError': { '$ref': './schemas/errors.schema.json#/$defs/RunError' },
+          'Model': { '$ref': './schemas/models.schema.json#/$defs/Model' },
+          'ModelCatalog': { '$ref': './schemas/models.schema.json#/$defs/ModelCatalog' },
+          'Chat': { '$ref': './schemas/chats.schema.json#/$defs/Chat' },
+          'UserMessage': { '$ref': './schemas/chats.schema.json#/$defs/UserMessage' },
+          'AssistantMessage': { '$ref': './schemas/chats.schema.json#/$defs/AssistantMessage' },
+          'Message': { '$ref': './schemas/chats.schema.json#/$defs/Message' },
+          'ChatPage': { '$ref': './schemas/chats.schema.json#/$defs/ChatPage' },
+          'MessagePage': { '$ref': './schemas/chats.schema.json#/$defs/MessagePage' },
+          'CreateChatRequest': { '$ref': './schemas/chats.schema.json#/$defs/CreateChatRequest' },
+          'UpdateChatModelRequest':
+            { '$ref': './schemas/chats.schema.json#/$defs/UpdateChatModelRequest' },
+          'SubmitTurnRequest': { '$ref': './schemas/chats.schema.json#/$defs/SubmitTurnRequest' },
+          'Run': { '$ref': './schemas/runs.schema.json#/$defs/Run' },
+          'RunResponse': { '$ref': './schemas/runs.schema.json#/$defs/RunResponse' },
+          'AcceptedTurn': { '$ref': './schemas/runs.schema.json#/$defs/AcceptedTurn' },
+          'run_started': { '$ref': './schemas/events.schema.json#/$defs/run_started' },
+          'message_delta': { '$ref': './schemas/events.schema.json#/$defs/message_delta' },
+          'message_completed': { '$ref': './schemas/events.schema.json#/$defs/message_completed' },
+          'run_completed': { '$ref': './schemas/events.schema.json#/$defs/run_completed' },
+          'run_failed': { '$ref': './schemas/events.schema.json#/$defs/run_failed' },
+          'run_cancelled': { '$ref': './schemas/events.schema.json#/$defs/run_cancelled' },
+          'RunEvent': { '$ref': './schemas/events.schema.json#/$defs/RunEvent' },
+        },
+    },
+}

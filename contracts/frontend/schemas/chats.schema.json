@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cytokine.invalid/schemas/chats.schema.json",
+  "$defs": {
+    "Chat": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "active_run_id": {
+          "type": ["string", "null"]
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "model_id",
+        "version",
+        "active_run_id",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": true
+    },
+    "UserMessage": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chat_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "client_message_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "role": {
+          "const": "user"
+        },
+        "content": {
+          "type": "string"
+        },
+        "status": {
+          "const": "complete"
+        },
+        "model_id": {
+          "type": "null"
+        },
+        "run_id": {
+          "type": "null"
+        },
+        "last_event_seq": {
+          "type": "null"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "chat_id",
+        "sequence",
+        "client_message_id",
+        "role",
+        "content",
+        "status",
+        "model_id",
+        "run_id",
+        "last_event_seq",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": true
+    },
+    "AssistantMessage": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chat_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "client_message_id": {
+          "type": "null"
+        },
+        "role": {
+          "const": "assistant"
+        },
+        "content": {
+          "type": "string"
+        },
+        "status": {
+          "enum": ["pending", "streaming", "complete", "failed", "cancelled"]
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_event_seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "chat_id",
+        "sequence",
+        "client_message_id",
+        "role",
+        "content",
+        "status",
+        "model_id",
+        "run_id",
+        "last_event_seq",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": true
+    },
+    "Message": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/UserMessage"
+        },
+        {
+          "$ref": "#/$defs/AssistantMessage"
+        }
+      ]
+    },
+    "ChatPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Chat"
+          }
+        },
+        "next_cursor": {
+          "type": ["string", "null"]
+        }
+      },
+      "required": ["items", "next_cursor"],
+      "additionalProperties": true
+    },
+    "MessagePage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Message"
+          }
+        },
+        "next_before": {
+          "type": ["string", "null"]
+        }
+      },
+      "required": ["items", "next_before"],
+      "additionalProperties": true
+    },
+    "CreateChatRequest": {
+      "type": "object",
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["model_id"],
+      "additionalProperties": false
+    },
+    "UpdateChatModelRequest": {
+      "type": "object",
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": ["model_id", "expected_version"],
+      "additionalProperties": false
+    },
+    "SubmitTurnRequest": {
+      "type": "object",
+      "properties": {
+        "client_message_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "content": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 32000
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": ["client_message_id", "content", "model_id", "expected_version"],
+      "additionalProperties": false
+    }
+  }
+}

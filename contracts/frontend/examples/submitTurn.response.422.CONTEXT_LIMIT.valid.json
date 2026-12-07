@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "CONTEXT_LIMIT",
+    "message": "Safe fixture error.",
+    "request_id": "fixture-request",
+    "retryable": false
+  }
+}

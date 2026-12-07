@@ -1,0 +1,32 @@
+# Local credentials and state
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+test-results/
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.idea/
+.vscode/
+
+# Built artifacts and local databases
+build/
+dist/
+*.egg-info/
+*.sqlite
+*.sqlite3
+data/
+
+# Commit uv.lock and reviewed redacted docs/evidence files.

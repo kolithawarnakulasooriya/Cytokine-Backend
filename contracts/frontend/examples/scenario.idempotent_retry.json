@@ -1,0 +1,16 @@
+{
+  "name": "idempotent_retry",
+  "initial_state": "Accepted action recorded for this user/resource/key",
+  "action": "Repeat same parsed JSON body with reordered object members",
+  "expected": {
+    "status": 202,
+    "error_code": null,
+    "effects": [
+      "Original acknowledgment is returned",
+      "Exactly one user message, placeholder, and run exist",
+      "Replay precedes current version/active-run checks"
+    ]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

@@ -1,0 +1,12 @@
+{
+  "name": "csrf_rejection",
+  "initial_state": "Authenticated session",
+  "action": "POST /chats with absent or mismatched CSRF",
+  "expected": {
+    "status": 403,
+    "error_code": "CSRF_INVALID",
+    "effects": ["No chat is created"]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

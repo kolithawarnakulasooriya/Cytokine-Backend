@@ -1,0 +1,15 @@
+{
+  "name": "snapshot_watermark",
+  "initial_state": "Assistant snapshot contains partial text through seq 3",
+  "action": "Hydrate snapshot then observe events after seq 3",
+  "expected": {
+    "status": 200,
+    "error_code": null,
+    "effects": [
+      "Text through seq 3 is applied once",
+      "A separately newer run cursor never skips message deltas"
+    ]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

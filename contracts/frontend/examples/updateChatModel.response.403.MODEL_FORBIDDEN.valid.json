@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "MODEL_FORBIDDEN",
+    "message": "Safe fixture error.",
+    "request_id": "fixture-request",
+    "retryable": false
+  }
+}

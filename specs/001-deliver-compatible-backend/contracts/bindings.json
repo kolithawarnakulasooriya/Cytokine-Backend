@@ -1,0 +1,246 @@
+{
+  "design_date": "2026-12-06",
+  "status": "design bindings; not a new public baseline or runtime conformance result",
+  "baseline_version": "0.1.0-provisional.1",
+  "source_commit": "65d9061f41e63b3de1c5b853aaac22f230bba6de",
+  "source_lock": "../../../contracts/upstream-lock.json",
+  "source_lock_sha256": "0404afc29dc4d97e3e223200630d729b1ac25da30aebee762b19b39071e7f3f0",
+  "openapi": "../../../contracts/frontend/openapi.yaml",
+  "openapi_sha256": "c54c29bd9def68f5097e41b48cb099f46ca2cbce8d7693b70867f35d8045777e",
+  "api_base": "/api/v1",
+  "schema_format": "JSON Schema 2020-12; use explicit format checking and local-only references",
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/auth/csrf",
+      "operation_id": "getCsrf",
+      "router_module": "cytokine_backend.api.routers.auth",
+      "request_schema": null,
+      "response_schema": "../../../contracts/frontend/schemas/auth.schema.json#/$defs/CsrfResponse",
+      "success_status": 200,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B01.2"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "operation_id": "login",
+      "router_module": "cytokine_backend.api.routers.auth",
+      "request_schema": "../../../contracts/frontend/schemas/auth.schema.json#/$defs/LoginRequest",
+      "response_schema": "../../../contracts/frontend/schemas/auth.schema.json#/$defs/SessionView",
+      "success_status": 200,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B01.2"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/auth/session",
+      "operation_id": "getSession",
+      "router_module": "cytokine_backend.api.routers.auth",
+      "request_schema": null,
+      "response_schema": "../../../contracts/frontend/schemas/auth.schema.json#/$defs/SessionView",
+      "success_status": 200,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B01.2"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "operation_id": "logout",
+      "router_module": "cytokine_backend.api.routers.auth",
+      "request_schema": "../../../contracts/frontend/schemas/auth.schema.json#/$defs/EmptyObject",
+      "response_schema": null,
+      "success_status": 204,
+      "response_media_type": "none",
+      "backend_tasks": [
+        "B01.2"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/models",
+      "operation_id": "listModels",
+      "router_module": "cytokine_backend.api.routers.models",
+      "request_schema": null,
+      "response_schema": "../../../contracts/frontend/schemas/models.schema.json#/$defs/ModelCatalog",
+      "success_status": 200,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B02.1"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/chats",
+      "operation_id": "listChats",
+      "router_module": "cytokine_backend.api.routers.chats",
+      "request_schema": null,
+      "response_schema": "../../../contracts/frontend/schemas/chats.schema.json#/$defs/ChatPage",
+      "success_status": 200,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B03.2"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/chats",
+      "operation_id": "createChat",
+      "router_module": "cytokine_backend.api.routers.chats",
+      "request_schema": "../../../contracts/frontend/schemas/chats.schema.json#/$defs/CreateChatRequest",
+      "response_schema": "../../../contracts/frontend/schemas/chats.schema.json#/$defs/Chat",
+      "success_status": 201,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B03.2",
+        "B03.4"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/chats/{chat_id}",
+      "operation_id": "getChat",
+      "router_module": "cytokine_backend.api.routers.chats",
+      "request_schema": null,
+      "response_schema": "../../../contracts/frontend/schemas/chats.schema.json#/$defs/Chat",
+      "success_status": 200,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B03.2"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/chats/{chat_id}",
+      "operation_id": "updateChatModel",
+      "router_module": "cytokine_backend.api.routers.chats",
+      "request_schema": "../../../contracts/frontend/schemas/chats.schema.json#/$defs/UpdateChatModelRequest",
+      "response_schema": "../../../contracts/frontend/schemas/chats.schema.json#/$defs/Chat",
+      "success_status": 200,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B03.3"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/chats/{chat_id}/messages",
+      "operation_id": "listMessages",
+      "router_module": "cytokine_backend.api.routers.chats",
+      "request_schema": null,
+      "response_schema": "../../../contracts/frontend/schemas/chats.schema.json#/$defs/MessagePage",
+      "success_status": 200,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B03.3"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/chats/{chat_id}/messages",
+      "operation_id": "submitTurn",
+      "router_module": "cytokine_backend.api.routers.chats",
+      "request_schema": "../../../contracts/frontend/schemas/chats.schema.json#/$defs/SubmitTurnRequest",
+      "response_schema": "../../../contracts/frontend/schemas/runs.schema.json#/$defs/AcceptedTurn",
+      "success_status": 202,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B04.2"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/runs/{run_id}",
+      "operation_id": "getRun",
+      "router_module": "cytokine_backend.api.routers.runs",
+      "request_schema": null,
+      "response_schema": "../../../contracts/frontend/schemas/runs.schema.json#/$defs/RunResponse",
+      "success_status": 200,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B04.4"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/runs/{run_id}/events",
+      "operation_id": "streamRunEvents",
+      "router_module": "cytokine_backend.api.routers.runs",
+      "request_schema": null,
+      "response_schema": null,
+      "success_status": 200,
+      "response_media_type": "text/event-stream",
+      "backend_tasks": [
+        "B05.2"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/runs/{run_id}/cancel",
+      "operation_id": "cancelRun",
+      "router_module": "cytokine_backend.api.routers.runs",
+      "request_schema": "../../../contracts/frontend/schemas/auth.schema.json#/$defs/EmptyObject",
+      "response_schema": "../../../contracts/frontend/schemas/runs.schema.json#/$defs/RunResponse",
+      "success_status": 202,
+      "response_media_type": "application/json",
+      "backend_tasks": [
+        "B04.4"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "type": "run.started",
+      "schema": "../../../contracts/frontend/schemas/events.schema.json#/$defs/run_started"
+    },
+    {
+      "type": "message.delta",
+      "schema": "../../../contracts/frontend/schemas/events.schema.json#/$defs/message_delta"
+    },
+    {
+      "type": "message.completed",
+      "schema": "../../../contracts/frontend/schemas/events.schema.json#/$defs/message_completed"
+    },
+    {
+      "type": "run.completed",
+      "schema": "../../../contracts/frontend/schemas/events.schema.json#/$defs/run_completed"
+    },
+    {
+      "type": "run.failed",
+      "schema": "../../../contracts/frontend/schemas/events.schema.json#/$defs/run_failed"
+    },
+    {
+      "type": "run.cancelled",
+      "schema": "../../../contracts/frontend/schemas/events.schema.json#/$defs/run_cancelled"
+    }
+  ],
+  "error_schema": "../../../contracts/frontend/schemas/errors.schema.json#/$defs/ApiError",
+  "fixture_manifest": "../../../contracts/frontend/examples/manifest.json",
+  "schema_case_count": 194,
+  "required_scenarios": [
+    "login_rotation",
+    "invalid_credentials",
+    "csrf_rejection",
+    "origin_rejection",
+    "session_expiry",
+    "logout_unconfirmed",
+    "foreign_resource",
+    "forbidden_model",
+    "stale_chat_version",
+    "idempotent_retry",
+    "changed_body_conflict",
+    "concurrent_action",
+    "cancel_race",
+    "snapshot_watermark",
+    "replay_gap",
+    "replay_expired",
+    "terminal_eof",
+    "accepted_restart"
+  ]
+}

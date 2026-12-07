@@ -1,0 +1,50 @@
+{
+  "chat": {
+    "id": "chat-fixture",
+    "title": "Architecture discussion",
+    "model_id": "demo-reasoning",
+    "version": 2,
+    "active_run_id": "run-fixture",
+    "created_at": "2026-12-05T12:00:00Z",
+    "updated_at": "2026-12-05T12:00:00Z"
+  },
+  "user_message": {
+    "id": "message-user",
+    "chat_id": "chat-fixture",
+    "sequence": 1,
+    "client_message_id": "71ea4200-e494-400c-a89b-0e87bd5bbf73",
+    "role": "user",
+    "content": "Explain the architecture.",
+    "status": "complete",
+    "model_id": null,
+    "run_id": null,
+    "last_event_seq": null,
+    "created_at": "2026-12-05T12:00:00Z",
+    "updated_at": "2026-12-05T12:00:00Z"
+  },
+  "assistant_message": {
+    "id": "message-assistant",
+    "chat_id": "chat-fixture",
+    "sequence": 2,
+    "client_message_id": null,
+    "role": "assistant",
+    "content": "",
+    "status": "pending",
+    "model_id": "demo-reasoning",
+    "run_id": "run-fixture",
+    "last_event_seq": 0,
+    "created_at": "2026-12-05T12:00:00Z",
+    "updated_at": "2026-12-05T12:00:00Z"
+  },
+  "run": {
+    "id": "run-fixture",
+    "chat_id": "chat-fixture",
+    "assistant_message_id": "message-assistant",
+    "model_id": "demo-reasoning",
+    "status": "queued",
+    "last_event_seq": 0,
+    "error": null,
+    "created_at": "2026-12-05T12:00:00Z",
+    "updated_at": "2026-12-05T12:00:00Z"
+  }
+}

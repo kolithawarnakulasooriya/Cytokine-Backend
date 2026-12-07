@@ -1,0 +1,20 @@
+name: cytokine-backend-local
+services:
+  postgres:
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    environment:
+      POSTGRES_USER: cytokine_local
+      POSTGRES_DB: cytokine_local
+      POSTGRES_PASSWORD: ${CYTOKINE_LOCAL_DB_PASSWORD:?Run scripts/init_local_env.py first}
+    ports:
+      - "127.0.0.1:${CYTOKINE_LOCAL_DB_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cytokine_local -d cytokine_local"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    restart: "no"
+volumes:
+  postgres_data:

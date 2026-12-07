@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cytokine.invalid/schemas/auth.schema.json",
+  "$defs": {
+    "User": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display_name": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "username", "display_name"],
+      "additionalProperties": true
+    },
+    "SessionView": {
+      "type": "object",
+      "properties": {
+        "user": {
+          "$ref": "#/$defs/User"
+        },
+        "csrf_token": {
+          "type": "string",
+          "minLength": 1
+        },
+        "idle_expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "absolute_expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["user", "csrf_token", "idle_expires_at", "absolute_expires_at"],
+      "additionalProperties": true
+    },
+    "CsrfResponse": {
+      "type": "object",
+      "properties": {
+        "csrf_token": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["csrf_token"],
+      "additionalProperties": true
+    },
+    "LoginRequest": {
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "minLength": 1
+        },
+        "password": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["username", "password"],
+      "additionalProperties": false
+    },
+    "EmptyObject": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "MutationHeaders": {
+      "type": "object",
+      "properties": {
+        "Origin": {
+          "type": "string",
+          "format": "uri"
+        },
+        "X-CSRF-Token": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["Origin", "X-CSRF-Token"],
+      "additionalProperties": true
+    }
+  }
+}

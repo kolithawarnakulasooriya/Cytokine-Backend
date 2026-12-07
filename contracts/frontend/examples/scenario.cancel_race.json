@@ -1,0 +1,16 @@
+{
+  "name": "cancel_race",
+  "initial_state": "Owned running response near completion",
+  "action": "Race POST cancel with worker completion",
+  "expected": {
+    "status": 202,
+    "error_code": null,
+    "effects": [
+      "Exactly one terminal outcome",
+      "Partial content survives cancellation",
+      "Completed output cannot be retroactively cancelled"
+    ]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

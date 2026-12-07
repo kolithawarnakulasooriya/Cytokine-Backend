@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cytokine-backend"
+version = "0.0.1"
+description = "Private application backend for the Cytokine frontend"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "fastapi==0.165.2",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
+  "uvicorn==0.55.0",
+  "sqlalchemy[asyncio]==2.1.10",
+  "psycopg[binary]==3.3.9",
+  "alembic==1.20.1",
+  "httpx==0.29.0",
+  "anyio==4.16.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "jsonschema[format]==4.26.0",
+  "referencing==0.37.0",
+  "PyYAML==6.0.4",
+  "types-PyYAML==6.0.12.20261206",
+  "types-jsonschema==4.26.0.20261006",
+  "ruff==0.17.6",
+  "mypy==2.4.1",
+  "pip-audit==2.10.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cytokine_backend"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+files = ["src", "tests", "migrations"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+filterwarnings = ["error"]
+markers = [
+  "concurrency: PostgreSQL concurrent transaction acceptance",
+  "process_fault: independent process crash/restart acceptance",
+  "replay: durable event replay and retention acceptance",
+  "live: explicitly authorized external service checks; excluded from ordinary CI",
+]
+
+[tool.coverage.run]
+source = ["cytokine_backend"]
+branch = true
+
+[tool.uv]
+required-version = ">=0.13.7,<0.14"

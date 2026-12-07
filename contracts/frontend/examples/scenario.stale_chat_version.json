@@ -1,0 +1,12 @@
+{
+  "name": "stale_chat_version",
+  "initial_state": "Owned chat version exceeds expected_version",
+  "action": "POST messages or PATCH model with stale version",
+  "expected": {
+    "status": 409,
+    "error_code": "CHAT_VERSION_CONFLICT",
+    "effects": ["No mutation is committed", "Client refreshes before a new intentional action"]
+  },
+  "evidence_required": "HTTP/browser behavior assertions; a schema fixture alone is insufficient",
+  "observed": false
+}

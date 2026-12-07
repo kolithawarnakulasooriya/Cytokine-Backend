@@ -1,0 +1,10 @@
+{
+  "user": {
+    "id": "fixture-user",
+    "username": "fixture-user",
+    "display_name": "Fixture User"
+  },
+  "csrf_token": "fixture-csrf",
+  "idle_expires_at": "2026-12-05T12:30:00Z",
+  "absolute_expires_at": "2026-12-05T20:00:00Z"
+}

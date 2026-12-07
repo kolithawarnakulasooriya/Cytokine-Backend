@@ -1,0 +1,10 @@
+{
+  "run_id": "run-fixture",
+  "seq": 0,
+  "type": "run.failed",
+  "message_id": "message-assistant",
+  "error": {
+    "code": "RUN_TIMEOUT",
+    "message": "Generation timed out."
+  }
+}

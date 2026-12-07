@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cytokine.invalid/schemas/events.schema.json",
+  "$defs": {
+    "run_started": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "const": "run.started"
+        }
+      },
+      "required": ["run_id", "seq", "type"],
+      "additionalProperties": true
+    },
+    "message_delta": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "const": "message.delta"
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delta": {
+          "type": "string"
+        }
+      },
+      "required": ["run_id", "seq", "type", "message_id", "delta"],
+      "additionalProperties": true
+    },
+    "message_completed": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "const": "message.completed"
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": ["run_id", "seq", "type", "message_id", "content"],
+      "additionalProperties": true
+    },
+    "run_completed": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "const": "run.completed"
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chat_version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": ["run_id", "seq", "type", "message_id", "chat_version"],
+      "additionalProperties": true
+    },
+    "run_failed": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "const": "run.failed"
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "error": {
+          "$ref": "errors.schema.json#/$defs/RunError"
+        }
+      },
+      "required": ["run_id", "seq", "type", "message_id", "error"],
+      "additionalProperties": true
+    },
+    "run_cancelled": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "const": "run.cancelled"
+        },
+        "message_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chat_version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": ["run_id", "seq", "type", "message_id", "chat_version"],
+      "additionalProperties": true
+    },
+    "RunEvent": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/run_started"
+        },
+        {
+          "$ref": "#/$defs/message_delta"
+        },
+        {
+          "$ref": "#/$defs/message_completed"
+        },
+        {
+          "$ref": "#/$defs/run_completed"
+        },
+        {
+          "$ref": "#/$defs/run_failed"
+        },
+        {
+          "$ref": "#/$defs/run_cancelled"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+name: Backend foundation
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  required-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.7"
+          enable-cache: false
+      - name: Locked runtime and dependencies
+        run: |
+          uv python install 3.14.10
+          uv sync --locked
+      - name: Isolated disposable PostgreSQL
+        run: |
+          python3 scripts/init_local_env.py
+          docker compose up -d --wait postgres
+          docker compose exec -T postgres createdb -U cytokine_local cytokine_test_harness
+      - name: Lint, format, strict types
+        run: |
+          uv run --locked ruff check src tests migrations scripts/init_local_env.py
+          uv run --locked ruff format --check src tests migrations scripts/init_local_env.py
+          uv run --locked mypy
+      - name: Required unit, schema, HTTP, PostgreSQL and process tests
+        run: uv run --locked pytest tests -m "not live"
+      - name: Contract and documentation integrity
+        run: |
+          python3 scripts/check_contract_snapshot.py
+          python3 scripts/check_docs.py
+      - name: Dependency advisory scan
+        run: uv run --locked pip-audit --local --skip-editable --progress-spinner off
+      - name: Remove only this runner's disposable database resources
+        if: always()
+        run: docker compose down -v

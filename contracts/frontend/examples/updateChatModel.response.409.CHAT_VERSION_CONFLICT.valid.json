@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "CHAT_VERSION_CONFLICT",
+    "message": "Safe fixture error.",
+    "request_id": "fixture-request",
+    "retryable": false
+  }
+}

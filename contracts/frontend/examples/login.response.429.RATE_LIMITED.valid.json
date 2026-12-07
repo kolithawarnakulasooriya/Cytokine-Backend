@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "RATE_LIMITED",
+    "message": "Safe fixture error.",
+    "request_id": "fixture-request",
+    "retryable": true
+  }
+}
